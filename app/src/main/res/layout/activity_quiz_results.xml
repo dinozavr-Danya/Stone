@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000"
+    android:padding="20dp">
+
+    <!-- Иконка результата (фиксированная) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🏆"
+        android:textSize="60sp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="10dp"/>
+
+    <TextView
+        android:id="@+id/tvQuizCongrats"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="РЕЗУЛЬТАТ"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#FF0000"
+        android:layout_gravity="center"
+        android:layout_marginBottom="5dp"
+        android:letterSpacing="0.1"/>
+
+    <TextView
+        android:id="@+id/tvQuizComplete"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Квиз завершен"
+        android:textSize="14sp"
+        android:textColor="#FFFFFF"
+        android:alpha="0.8"
+        android:layout_gravity="center"
+        android:layout_marginBottom="15dp"/>
+
+    <!-- Карточка с результатом (фиксированная) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1A1A1A"
+        android:padding="20dp"
+        android:layout_marginBottom="15dp"
+        android:gravity="center"
+        android:elevation="12dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ВАШ СЧЕТ"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginBottom="8dp"
+            android:letterSpacing="0.05"/>
+
+        <TextView
+            android:id="@+id/tvQuizScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="8/10"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:textColor="#FF0000"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:id="@+id/tvQuizMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Отличный результат!"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:lineSpacingExtra="6dp"/>
+
+    </LinearLayout>
+
+    <!-- Кнопка показа ответов (фиксированная) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnShowAnswers"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Показать ответы"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#1A1A1A"
+        app:strokeColor="#FF0000"
+        app:strokeWidth="1dp"
+        android:layout_marginBottom="15dp"
+        android:textAllCaps="false"
+        app:cornerRadius="8dp" />
+
+    <!-- Заголовок для ответов (фиксированный) -->
+    <TextView
+        android:id="@+id/tvAnswersTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="РАЗБОР ОТВЕТОВ"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FF0000"
+        android:gravity="center"
+        android:layout_marginBottom="10dp"
+        android:visibility="gone" />
+
+    <!-- ScrollView для списка ответов -->
+
+    <!-- Кнопки действий (фиксированные внизу) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnQuizToMenu"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="В ГЛАВНОЕ МЕНЮ"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#1A1A1A"
+        app:strokeColor="#333333"
+        app:strokeWidth="1dp"
+        android:layout_marginBottom="10dp"
+        android:textAllCaps="false"
+        app:cornerRadius="8dp"
+        style="@style/Widget.Material3.Button.OutlinedButton"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnQuizRestart"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="ПРОЙТИ ЕЩЕ РАЗ"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#1A1A1A"
+        app:strokeColor="#333333"
+        app:strokeWidth="1dp"
+        android:textAllCaps="false"
+        app:cornerRadius="8dp"
+        style="@style/Widget.Material3.Button.OutlinedButton"/>
+
+</LinearLayout>

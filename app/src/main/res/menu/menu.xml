@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_about"
+        android:title="О нас"
+        android:icon="@android:drawable/ic_dialog_info" />
+
+    <item
+        android:id="@+id/menu_developers"
+        android:title="Разработчики"
+        android:icon="@android:drawable/ic_menu_manage" />
+
+    <item
+        android:id="@+id/menu_refresh"
+        android:title="Обновить Минералы"
+        android:icon="@android:drawable/ic_popup_sync" />
+
+</menu>
