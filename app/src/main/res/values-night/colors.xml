@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тема-зависимые цвета (тёмная тема) -->
+    <color name="screen_bg">#FF000000</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFAAAAAA</color>
+    <color name="card_bg">#FF1A1A1A</color>
+    <color name="divider">#FF333333</color>
+    <color name="panel_bg">#FF1A1A1A</color>
+    <color name="scrim">#88000000</color>
+    <color name="button_translucent">#88000000</color>
+</resources>
