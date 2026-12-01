@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/bg_quiz_question"
+    android:background="@color/screen_bg"
     android:padding="20dp">
 
     <!-- Верхняя панель (фиксированная) -->
@@ -22,7 +22,7 @@
             android:text="ВОПРОС 1/10"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="#FF0000"
+            android:textColor="@color/red"
             android:letterSpacing="0.05"
             android:gravity="center"/>
 
@@ -35,8 +35,8 @@
         android:layout_width="match_parent"
         android:layout_height="6dp"
         android:layout_marginBottom="20dp"
-        android:progressTint="#FF0000"
-        android:progressBackgroundTint="#333333"
+        android:progressTint="@color/red"
+        android:progressBackgroundTint="@color/divider"
         android:progress="30"/>
 
     <!-- ScrollView для всего содержимого -->
@@ -59,7 +59,7 @@
                 android:layout_marginBottom="20dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="8dp"
-                app:cardBackgroundColor="#1A1A1A">
+                app:cardBackgroundColor="@color/card_bg">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -73,7 +73,7 @@
                         android:layout_height="wrap_content"
                         android:text="Какой минерал самый твердый в природе?"
                         android:textSize="18sp"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/text_primary"
                         android:textStyle="bold"
                         android:gravity="center"
                         android:lineSpacingExtra="4dp"
@@ -84,8 +84,9 @@
                         android:layout_width="200dp"
                         android:layout_height="200dp"
                         android:layout_gravity="center_horizontal"
-                        android:background="#333333"
+                        android:background="@color/divider"
                         android:layout_marginBottom="16dp"
+                        android:contentDescription="Фото к вопросу"
                         android:visibility="gone"/>
 
                 </LinearLayout>
@@ -105,9 +106,9 @@
                     android:minHeight="60dp"
                     android:text="Алмаз"
                     android:textSize="16sp"
-                    android:textColor="#FFFFFF"
-                    app:backgroundTint="#1A1A1A"
-                    app:strokeColor="#333333"
+                    android:textColor="@color/text_primary"
+                    app:backgroundTint="@color/card_bg"
+                    app:strokeColor="@color/divider"
                     app:strokeWidth="1dp"
                     android:layout_marginBottom="12dp"
                     android:textAllCaps="false"
@@ -122,9 +123,9 @@
                     android:minHeight="60dp"
                     android:text="Кварц"
                     android:textSize="16sp"
-                    android:textColor="#FFFFFF"
-                    app:backgroundTint="#1A1A1A"
-                    app:strokeColor="#333333"
+                    android:textColor="@color/text_primary"
+                    app:backgroundTint="@color/card_bg"
+                    app:strokeColor="@color/divider"
                     app:strokeWidth="1dp"
                     android:layout_marginBottom="12dp"
                     android:textAllCaps="false"
@@ -139,9 +140,9 @@
                     android:minHeight="60dp"
                     android:text="Гранат"
                     android:textSize="16sp"
-                    android:textColor="#FFFFFF"
-                    app:backgroundTint="#1A1A1A"
-                    app:strokeColor="#333333"
+                    android:textColor="@color/text_primary"
+                    app:backgroundTint="@color/card_bg"
+                    app:strokeColor="@color/divider"
                     app:strokeWidth="1dp"
                     android:layout_marginBottom="12dp"
                     android:textAllCaps="false"
@@ -156,9 +157,9 @@
                     android:minHeight="60dp"
                     android:text="Топаз"
                     android:textSize="16sp"
-                    android:textColor="#FFFFFF"
-                    app:backgroundTint="#1A1A1A"
-                    app:strokeColor="#333333"
+                    android:textColor="@color/text_primary"
+                    app:backgroundTint="@color/card_bg"
+                    app:strokeColor="@color/divider"
                     app:strokeWidth="1dp"
                     android:layout_marginBottom="20dp"
                     android:textAllCaps="false"
@@ -180,8 +181,8 @@
         android:text="ДАЛЕЕ"
         android:textSize="16sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        app:backgroundTint="#FF0000"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/red"
         android:layout_marginTop="16dp"
         android:enabled="false"
         app:cornerRadius="12dp"

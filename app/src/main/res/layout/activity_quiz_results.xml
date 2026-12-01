@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#000000"
+    android:background="@color/screen_bg"
     android:padding="20dp">
 
     <!-- Иконка результата (фиксированная) -->
@@ -23,7 +23,7 @@
         android:text="РЕЗУЛЬТАТ"
         android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="#FF0000"
+        android:textColor="@color/red"
         android:layout_gravity="center"
         android:layout_marginBottom="5dp"
         android:letterSpacing="0.1"/>
@@ -34,7 +34,7 @@
         android:layout_height="wrap_content"
         android:text="Квиз завершен"
         android:textSize="14sp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/text_primary"
         android:alpha="0.8"
         android:layout_gravity="center"
         android:layout_marginBottom="15dp"/>
@@ -44,7 +44,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#1A1A1A"
+        android:background="@drawable/bg_card"
         android:padding="20dp"
         android:layout_marginBottom="15dp"
         android:gravity="center"
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:text="ВАШ СЧЕТ"
             android:textSize="14sp"
-            android:textColor="#666666"
+            android:textColor="@color/text_secondary"
             android:layout_marginBottom="8dp"
             android:letterSpacing="0.05"/>
 
@@ -66,7 +66,7 @@
             android:text="8/10"
             android:textSize="48sp"
             android:textStyle="bold"
-            android:textColor="#FF0000"
+            android:textColor="@color/red"
             android:layout_marginBottom="12dp"/>
 
         <TextView
@@ -75,7 +75,7 @@
             android:layout_height="wrap_content"
             android:text="Отличный результат!"
             android:textSize="15sp"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/text_primary"
             android:gravity="center"
             android:lineSpacingExtra="6dp"/>
 
@@ -89,9 +89,9 @@
         android:text="Показать ответы"
         android:textSize="14sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        app:backgroundTint="#1A1A1A"
-        app:strokeColor="#FF0000"
+        android:textColor="@color/text_primary"
+        app:backgroundTint="@color/card_bg"
+        app:strokeColor="@color/red"
         app:strokeWidth="1dp"
         android:layout_marginBottom="15dp"
         android:textAllCaps="false"
@@ -105,12 +105,10 @@
         android:text="РАЗБОР ОТВЕТОВ"
         android:textSize="16sp"
         android:textStyle="bold"
-        android:textColor="#FF0000"
+        android:textColor="@color/red"
         android:gravity="center"
         android:layout_marginBottom="10dp"
         android:visibility="gone" />
-
-    <!-- ScrollView для списка ответов -->
 
     <!-- Кнопки действий (фиксированные внизу) -->
     <com.google.android.material.button.MaterialButton
@@ -120,14 +118,13 @@
         android:text="В ГЛАВНОЕ МЕНЮ"
         android:textSize="14sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        app:backgroundTint="#1A1A1A"
-        app:strokeColor="#333333"
+        android:textColor="@color/text_primary"
+        app:backgroundTint="@color/card_bg"
+        app:strokeColor="@color/divider"
         app:strokeWidth="1dp"
         android:layout_marginBottom="10dp"
         android:textAllCaps="false"
-        app:cornerRadius="8dp"
-        style="@style/Widget.Material3.Button.OutlinedButton"/>
+        app:cornerRadius="8dp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnQuizRestart"
@@ -136,12 +133,11 @@
         android:text="ПРОЙТИ ЕЩЕ РАЗ"
         android:textSize="14sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        app:backgroundTint="#1A1A1A"
-        app:strokeColor="#333333"
+        android:textColor="@color/text_primary"
+        app:backgroundTint="@color/card_bg"
+        app:strokeColor="@color/divider"
         app:strokeWidth="1dp"
         android:textAllCaps="false"
-        app:cornerRadius="8dp"
-        style="@style/Widget.Material3.Button.OutlinedButton"/>
+        app:cornerRadius="8dp" />
 
 </LinearLayout>

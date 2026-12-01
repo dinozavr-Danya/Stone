@@ -3,5 +3,23 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="light_gray">#F5F5F5</color>
+
+    <!-- Красный акцент (кнопки) -->
     <color name="quiz_red">#FF0000</color>
+    <color name="red">#FF0000</color>
+    <color name="red_dark">#CC0000</color>
+
+    <!-- Тема-зависимые цвета (светлая тема) -->
+    <color name="screen_bg">#FFFFFFFF</color>
+    <color name="text_primary">#FF000000</color>
+    <color name="text_secondary">#FF666666</color>
+    <color name="card_bg">#FFF5F5F5</color>
+    <color name="divider">#FFE0E0E0</color>
+    <color name="panel_bg">#FFFFFFFF</color>
+    <color name="scrim">#66000000</color>
+    <color name="button_translucent">#66000000</color>
+
+    <!-- Правильно / неправильно в квизе -->
+    <color name="answer_correct">#FF2E7D32</color>
+    <color name="answer_wrong">#FFC62828</color>
 </resources>

@@ -24,33 +24,38 @@ class QuizLoadingActivity : AppCompatActivity() {
 
     private fun loadQuizQuestions() {
         CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val csvData = URL(quizSheetsUrl).readText()
-                val questionsFromSheet = parseQuestionsFromCsv(csvData)
-
-                Handler(Looper.getMainLooper()).postDelayed({
-                    if (questionsFromSheet.isNotEmpty()) {
-                        // Используем вопросы из таблицы
-                        val intent = Intent(this@QuizLoadingActivity, QuizQuestionActivity::class.java)
-                        intent.putExtra("questions", ArrayList(questionsFromSheet))
-                        intent.putExtra("source", "google_sheets")
-                        startActivity(intent)
-                        Toast.makeText(this@QuizLoadingActivity, "Загружено ${questionsFromSheet.size} вопросов из таблицы", Toast.LENGTH_SHORT).show()
-                    } else {
-                        // Используем тестовые вопросы
-                        showTestQuestions()
-                    }
-                    finish()
-                }, 2000)
-
+            val csvFromNetwork = try {
+                URL(quizSheetsUrl).readText()
             } catch (e: Exception) {
                 e.printStackTrace()
-                Handler(Looper.getMainLooper()).postDelayed({
-                    // При ошибке используем тестовые вопросы
-                    showTestQuestions()
-                    finish()
-                }, 2000)
+                null
             }
+
+            // Успешную выгрузку сохраняем, чтобы вопросы остались после выхода из приложения
+            if (!csvFromNetwork.isNullOrBlank()) {
+                DataCache.save(this@QuizLoadingActivity, DataCache.QUIZ_FILE, csvFromNetwork)
+            }
+            val csvData = if (!csvFromNetwork.isNullOrBlank()) {
+                csvFromNetwork
+            } else {
+                DataCache.load(this@QuizLoadingActivity, DataCache.QUIZ_FILE)
+            }
+
+            val questionsFromSheet = csvData?.let { parseQuestionsFromCsv(it) } ?: emptyList()
+
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (questionsFromSheet.isNotEmpty()) {
+                    val intent = Intent(this@QuizLoadingActivity, QuizQuestionActivity::class.java)
+                    intent.putExtra("questions", ArrayList(questionsFromSheet))
+                    intent.putExtra("source", "google_sheets")
+                    startActivity(intent)
+                    Toast.makeText(this@QuizLoadingActivity, "Загружено ${questionsFromSheet.size} вопросов", Toast.LENGTH_SHORT).show()
+                } else {
+                    // Нет ни сети, ни сохранённых данных — используем тестовые вопросы
+                    showTestQuestions()
+                }
+                finish()
+            }, 2000)
         }
     }
 

@@ -2,7 +2,6 @@ package com.example.myapplication
 
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
@@ -25,6 +24,7 @@ class QuizQuestionActivity : AppCompatActivity() {
     private var currentQuestionIndex = 0
     private var selectedAnswer = 0
     private var score = 0
+    private var answered = false
 
     // Список для хранения ответов пользователя
     private val userAnswers = mutableListOf<Int>()
@@ -112,40 +112,30 @@ class QuizQuestionActivity : AppCompatActivity() {
     }
 
     private fun onAnswerSelected(selectedOption: Int) {
+        // После ответа сразу показываем правильный вариант, повторный выбор запрещён
+        if (answered) return
+        answered = true
+
         selectedAnswer = selectedOption
         btnQuizNext.isEnabled = true
 
-        // Сбрасываем все кнопки к обычному состоянию
-        resetOptionsAppearance()
+        val currentQuestion = questions[currentQuestionIndex]
+        val correctOption = currentQuestion.correctAnswer
 
-        // Подсвечиваем выбранную кнопку
-        when (selectedOption) {
-            1 -> {
-                btnQuizOption1.strokeColor = ColorStateList.valueOf(Color.parseColor("#FF0000"))
-                btnQuizOption1.strokeWidth = 3
-                btnQuizOption1.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#2A1A1A"))
-            }
-            2 -> {
-                btnQuizOption2.strokeColor = ColorStateList.valueOf(Color.parseColor("#FF0000"))
-                btnQuizOption2.strokeWidth = 3
-                btnQuizOption2.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#2A1A1A"))
-            }
-            3 -> {
-                btnQuizOption3.strokeColor = ColorStateList.valueOf(Color.parseColor("#FF0000"))
-                btnQuizOption3.strokeWidth = 3
-                btnQuizOption3.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#2A1A1A"))
-            }
-            4 -> {
-                btnQuizOption4.strokeColor = ColorStateList.valueOf(Color.parseColor("#FF0000"))
-                btnQuizOption4.strokeWidth = 3
-                btnQuizOption4.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#2A1A1A"))
+        optionButtons().forEachIndexed { index, button ->
+            val optionNumber = index + 1
+            when {
+                optionNumber == correctOption -> styleOption(button, R.color.answer_correct)
+                optionNumber == selectedOption -> styleOption(button, R.color.answer_wrong)
+                else -> styleOptionDefault(button)
             }
         }
 
-        // Проверяем ответ
-        val currentQuestion = questions[currentQuestionIndex]
-        if (selectedOption == currentQuestion.correctAnswer) {
+        if (selectedOption == correctOption) {
             score++
+            Toast.makeText(this, "Верно!", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(this, "Правильный ответ подсвечен зелёным", Toast.LENGTH_SHORT).show()
         }
 
         // Сохраняем ответ пользователя
@@ -156,19 +146,28 @@ class QuizQuestionActivity : AppCompatActivity() {
         }
     }
 
-    private fun resetOptionsAppearance() {
-        // Возвращаем всем кнопкам обычный вид
-        val optionButtons = listOf(btnQuizOption1, btnQuizOption2, btnQuizOption3, btnQuizOption4)
-        optionButtons.forEach { button ->
-            button.strokeColor = ColorStateList.valueOf(Color.parseColor("#333333"))
-            button.strokeWidth = 1
-            button.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#1A1A1A"))
-        }
+    private fun optionButtons() =
+        listOf(btnQuizOption1, btnQuizOption2, btnQuizOption3, btnQuizOption4)
+
+    private fun styleOption(button: MaterialButton, colorRes: Int) {
+        val color = getColor(colorRes)
+        button.strokeColor = ColorStateList.valueOf(color)
+        button.strokeWidth = 3
+        button.backgroundTintList = ColorStateList.valueOf(color)
+        button.setTextColor(getColor(android.R.color.white))
+    }
+
+    private fun styleOptionDefault(button: MaterialButton) {
+        button.strokeColor = ColorStateList.valueOf(getColor(R.color.divider))
+        button.strokeWidth = 1
+        button.backgroundTintList = ColorStateList.valueOf(getColor(R.color.card_bg))
+        button.setTextColor(getColor(R.color.text_primary))
     }
 
     private fun resetOptions() {
-        resetOptionsAppearance()
+        optionButtons().forEach { styleOptionDefault(it) }
         selectedAnswer = 0
+        answered = false
         btnQuizNext.isEnabled = false
     }
 

@@ -17,10 +17,12 @@
         <activity
             android:name=".GalleryMosaicActivity"
             android:exported="false"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.FullScreen" />
         <activity
             android:name=".SplashActivity"
             android:exported="true"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.FullScreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -31,23 +33,46 @@
         <activity
             android:name=".GalleryActivity"
             android:exported="false"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.FullScreen" />
         <activity
             android:name=".QuizLoadingActivity"
             android:exported="false"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.FullScreen"/>
         <activity
             android:name=".QuizQuestionActivity"
             android:exported="false"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.FullScreen"/>
         <activity
             android:name=".QuizResultsActivity"
             android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.FullScreen"/>
+
+        <activity
+            android:name=".StonesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.FullScreen"/>
+
+        <activity
+            android:name=".SectionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.FullScreen"/>
+
+        <activity
+            android:name=".DevelopersActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.FullScreen"/>
 
         <activity
             android:name=".MainActivity"
             android:exported="false"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.FullScreen"/>
     </application>
 

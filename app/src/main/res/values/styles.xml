@@ -1,45 +1,40 @@
 <resources>
-    <!-- Базовая тема -->
-    <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">#FF0000</item>
-        <item name="colorPrimaryDark">#CC0000</item>
-        <item name="colorAccent">#FF0000</item>
+    <!-- Базовая тема приложения -->
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/red</item>
+        <item name="colorPrimaryDark">@color/red_dark</item>
+        <item name="colorAccent">@color/red</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:windowBackground">@color/screen_bg</item>
     </style>
 
-    <style name="AppTheme.FullScreen" parent="AppTheme.NoActionBar">
+    <style name="AppTheme.FullScreen" parent="AppTheme">
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowNoTitle">true</item>
     </style>
 
-    <style name="AppTheme.NoActionBar">
+    <style name="AppTheme.NoActionBar" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
 
     <!-- Стиль для красной кнопки -->
     <style name="RedButtonStyle" parent="Widget.Material3.Button">
-        <item name="android:background">@drawable/btn_quiz_primary</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:background">@drawable/bg_button_red</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textAllCaps">false</item>
         <item name="cornerRadius">12dp</item>
         <item name="android:elevation">4dp</item>
     </style>
 
-    <!-- Стиль для белой кнопки -->
-    <style name="WhiteButtonStyle" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:background">@drawable/btn_quiz_secondary</item>
-        <item name="android:textColor">@android:color/black</item>
-        <item name="cornerRadius">12dp</item>
-        <item name="strokeColor">#FF0000</item>
-        <item name="strokeWidth">2dp</item>
-    </style>
-
-    <!-- Стиль для вариантов ответов -->
+    <!-- Стиль для вариантов ответов (тема-зависимый) -->
     <style name="OptionButtonStyle" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:background">@drawable/btn_option_bg</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/card_bg</item>
         <item name="cornerRadius">12dp</item>
-        <item name="strokeColor">#333333</item>
+        <item name="strokeColor">@color/divider</item>
         <item name="strokeWidth">1dp</item>
     </style>
 </resources>
