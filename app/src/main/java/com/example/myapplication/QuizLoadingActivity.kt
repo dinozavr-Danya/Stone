@@ -31,7 +31,6 @@ class QuizLoadingActivity : AppCompatActivity() {
                 null
             }
 
-            // Успешную выгрузку сохраняем, чтобы вопросы остались после выхода из приложения
             if (!csvFromNetwork.isNullOrBlank()) {
                 DataCache.save(this@QuizLoadingActivity, DataCache.QUIZ_FILE, csvFromNetwork)
             }
@@ -47,11 +46,9 @@ class QuizLoadingActivity : AppCompatActivity() {
                 if (questionsFromSheet.isNotEmpty()) {
                     val intent = Intent(this@QuizLoadingActivity, QuizQuestionActivity::class.java)
                     intent.putExtra("questions", ArrayList(questionsFromSheet))
-                    intent.putExtra("source", "google_sheets")
                     startActivity(intent)
                     Toast.makeText(this@QuizLoadingActivity, "Загружено ${questionsFromSheet.size} вопросов", Toast.LENGTH_SHORT).show()
                 } else {
-                    // Нет ни сети, ни сохранённых данных — используем тестовые вопросы
                     showTestQuestions()
                 }
                 finish()
@@ -115,7 +112,6 @@ class QuizLoadingActivity : AppCompatActivity() {
 
         val intent = Intent(this, QuizQuestionActivity::class.java)
         intent.putExtra("questions", ArrayList(testQuestions))
-        intent.putExtra("source", "test_data")
         startActivity(intent)
         Toast.makeText(this, "Используются тестовые вопросы", Toast.LENGTH_SHORT).show()
     }

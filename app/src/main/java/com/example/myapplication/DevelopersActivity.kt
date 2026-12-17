@@ -7,19 +7,17 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-/**
- * Экран «Разработчики»: имя, фамилия и вклад каждого участника.
- */
+
 class DevelopersActivity : AppCompatActivity() {
 
     private data class Developer(val name: String, val contribution: String)
-
-    // Список команды: укажите вклад каждого участника
     private val developers = listOf(
         Developer("Максим Гайнанов", "Вклад: Руководитель проекта"),
+        Developer("Денис Ахмадулин", "Заказчик приложения, отвечает за наполенение приложения"),
         Developer("Данила Галлямов", "Вклад: Главный разработчик, капитан команды"),
         Developer("Кирилл Архипов", "Вклад: Дизайн приложения"),
         Developer("Эльвира Юсупова", "Вклад: Исправление багов, создание сайта")
+
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {

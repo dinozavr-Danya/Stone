@@ -20,10 +20,6 @@ import kotlinx.coroutines.withContext
 import java.net.URL
 import kotlin.math.abs
 
-/**
- * Раздел «Камни»: назад, меню (3 точки → Обновить), название, фото,
- * описание и смена камня кнопками по бокам или свайпом.
- */
 class StonesActivity : AppCompatActivity() {
 
     private lateinit var btnBack: ImageButton

@@ -17,10 +17,6 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import kotlin.math.max
 
-/**
- * Главный экран: фоновое видео-пролёт по музею (без звука),
- * кнопка включения звука в углу и меню, выезжающее свайпом вверх.
- */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var root: FrameLayout
@@ -29,6 +25,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnSound: ImageButton
     private lateinit var swipeHint: LinearLayout
     private lateinit var menuPanel: LinearLayout
+    private lateinit var menuLogo: ImageView
 
     private var mediaPlayer: MediaPlayer? = null
     private var videoReady = false
@@ -45,9 +42,24 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         initViews()
+        applyResponsiveLogo()
         setupVideo()
         setupMenuPanel()
         setupClickListeners()
+    }
+
+    /**
+     * Логотип на главном меню автоматически подстраивается под ширину экрана:
+     * занимает ~55% ширины, поэтому на планшетах он заметно крупнее, чем на телефонах.
+     */
+    private fun applyResponsiveLogo() {
+        val widthDp = (resources.configuration.screenWidthDp * 0.55f).toInt()
+        val heightDp = (widthDp / 1.07f).toInt()
+        val density = resources.displayMetrics.density
+        val lp = menuLogo.layoutParams
+        lp.width = (widthDp * density).toInt()
+        lp.height = (heightDp * density).toInt()
+        menuLogo.layoutParams = lp
     }
 
     private fun initViews() {
@@ -57,12 +69,10 @@ class MainActivity : AppCompatActivity() {
         btnSound = findViewById(R.id.btnSound)
         swipeHint = findViewById(R.id.swipeHint)
         menuPanel = findViewById(R.id.menuPanel)
+        menuLogo = findViewById(R.id.ivMenuLogo)
     }
 
-    // --- Фоновое видео ---
-
     private fun setupVideo() {
-        // res/raw/museum.mp4 — если файла нет, показываем заглушку-логотип
         val resId = resources.getIdentifier("museum", "raw", packageName)
         if (resId == 0) {
             videoBackground.visibility = View.GONE
@@ -89,7 +99,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Растягиваем видео на весь экран без искажений (center crop). */
+
     private fun fitVideoToScreen(videoW: Int, videoH: Int) {
         if (videoW <= 0 || videoH <= 0) return
         val viewW = root.width
@@ -122,9 +132,6 @@ class MainActivity : AppCompatActivity() {
         if (videoReady) videoBackground.pause()
     }
 
-    // --- Меню (свайп вверх) ---
-
-    /** Скрытое положение панели и её анимация выезда на весь экран. */
     private fun setupMenuPanel() {
         menuPanel.post {
             panelHiddenY = menuPanel.height.toFloat()
@@ -133,10 +140,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Перехватываем касания на уровне активити, чтобы свайп работал в любой точке экрана,
-     * в том числе поверх надписи-подсказки и кнопок.
-     */
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         when (ev.actionMasked) {
             MotionEvent.ACTION_DOWN -> touchStartY = ev.y
@@ -182,7 +185,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // --- Кнопки ---
 
     private fun setupClickListeners() {
         btnSound.setOnClickListener {

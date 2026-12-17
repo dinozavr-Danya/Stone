@@ -93,13 +93,13 @@
         <!-- Логотип над кнопками -->
         <ImageView
             android:id="@+id/ivMenuLogo"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
+            android:layout_width="@dimen/menu_logo_width"
+            android:layout_height="@dimen/menu_logo_height"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
+            android:contentDescription="Логотип Музея Камня"
             android:scaleType="fitCenter"
-            android:src="@drawable/logo"
-            android:contentDescription="Логотип Музея Камня" />
+            android:src="@drawable/logo" />
 
         <LinearLayout
             android:layout_width="match_parent"

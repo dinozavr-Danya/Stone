@@ -61,13 +61,13 @@
     <!-- Фото камня + кнопки смены по бокам -->
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="260dp"
+        android:layout_height="@dimen/stone_photo_frame_height"
         android:layout_marginBottom="16dp">
 
         <ImageView
             android:id="@+id/ivStone"
-            android:layout_width="240dp"
-            android:layout_height="240dp"
+            android:layout_width="@dimen/stone_photo_size"
+            android:layout_height="@dimen/stone_photo_size"
             android:layout_gravity="center"
             android:scaleType="fitCenter"
             android:background="@drawable/bg_photo_frame"

@@ -22,7 +22,6 @@ class QuizQuestionActivity : AppCompatActivity() {
 
     private var questions: List<Question> = emptyList()
     private var currentQuestionIndex = 0
-    private var selectedAnswer = 0
     private var score = 0
     private var answered = false
 
@@ -116,7 +115,6 @@ class QuizQuestionActivity : AppCompatActivity() {
         if (answered) return
         answered = true
 
-        selectedAnswer = selectedOption
         btnQuizNext.isEnabled = true
 
         val currentQuestion = questions[currentQuestionIndex]
@@ -166,7 +164,6 @@ class QuizQuestionActivity : AppCompatActivity() {
 
     private fun resetOptions() {
         optionButtons().forEach { styleOptionDefault(it) }
-        selectedAnswer = 0
         answered = false
         btnQuizNext.isEnabled = false
     }
